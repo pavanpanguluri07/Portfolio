@@ -39,7 +39,7 @@ export default function App() {
           <motion.div initial="hidden" animate="show" transition={{ staggerChildren: 0.08 }}>
             <motion.p variants={fade} className="text-text-muted">Hi, I’m</motion.p>
             <motion.h1 variants={fade} className="text-5xl md:text-7xl font-black tracking-tight leading-tight">
-              <span className="bg-[linear-gradient(90deg,#60a5fa,#93c5fd,#60a5fa)] bg-[length:200%_100%] animate-[shine_6s_linear_infinite] bg-clip-text text-transparent">
+              <span className="bg-[linear-gradient(90deg,#2563eb,#60a5fa,#2563eb)] dark:bg-[linear-gradient(90deg,#60a5fa,#93c5fd,#60a5fa)] bg-[length:200%_100%] animate-[shine_6s_linear_infinite] bg-clip-text text-transparent">
                 {basics.name}
               </span>
             </motion.h1>

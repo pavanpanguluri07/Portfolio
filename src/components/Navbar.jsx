@@ -11,7 +11,7 @@ const Item = ({ href, children }) => (
 
 export default function Navbar() {
   return (
-    <div className="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-bg/60 border-b border-white/5">
+    <div className="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-bg/60 border-b border-line/5">
       <nav className="container-base flex h-14 items-center justify-between">
         <Link to="/" className="font-semibold">{basics.name}</Link>
         <div className="hidden md:flex items-center gap-5 text-sm">

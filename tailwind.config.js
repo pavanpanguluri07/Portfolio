@@ -5,9 +5,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: { DEFAULT: '#070a10', card: '#0d121a' },
-        text: { DEFAULT: '#e6eef8', muted: '#9fb0c3' },
-        brand: { DEFAULT: '#60a5fa', soft: '#93c5fd' }
+        // Values live in src/index.css (:root = light, .dark = dark) so the theme toggle works.
+        bg: { DEFAULT: 'rgb(var(--bg) / <alpha-value>)', card: 'rgb(var(--bg-card) / <alpha-value>)' },
+        text: { DEFAULT: 'rgb(var(--text) / <alpha-value>)', muted: 'rgb(var(--text-muted) / <alpha-value>)' },
+        brand: { DEFAULT: 'rgb(var(--brand) / <alpha-value>)', soft: 'rgb(var(--brand-soft) / <alpha-value>)' },
+        line: 'rgb(var(--line) / <alpha-value>)'
       },
       boxShadow: { soft: '0 10px 30px rgba(0,0,0,0.25)' },
       backgroundImage: {

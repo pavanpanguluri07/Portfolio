@@ -99,7 +99,7 @@ export default function BackgroundMotion() {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 -z-10 h-full w-full bg-gradient-to-b from-slate-950 to-slate-900"
+      className="fixed inset-0 -z-10 h-full w-full pointer-events-none bg-gradient-to-b from-slate-50 to-blue-50 dark:from-slate-950 dark:to-slate-900"
       aria-hidden="true"
     />
   );
