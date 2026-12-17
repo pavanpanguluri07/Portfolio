@@ -1,5 +1,7 @@
 # Portfolio — Venkata Pavan Panguluri · AI Engineer
 
+**Live site:** https://pavanpanguluri.vercel.app
+
 **Run locally**
 ```bash
 npm i
@@ -8,7 +10,7 @@ npm run dev
 
 **Personalize quickly**
 - Edit `src/data.js` for your info/links/projects.
-- Replace Formspree ID in `src/components/ContactForm.jsx`.
+- The contact form sends through FormSubmit to the email in `src/data.js` (`basics.email`).
 - Add more blog posts in `/posts/*.mdx` and wire them in `pages/Blog.jsx` + `pages/Post.jsx`.
 
 **Deploy**
