@@ -1,24 +1,19 @@
-import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Section from '../components/Section'
 import Footer from '../components/Footer'
-import { basics } from '../data'
-
-const posts = [
-  { slug: 'how-i-cut-latency-25', title: 'How I Cut P95 Latency by ~25% Across Microservices', date: '2024-11-10' }
-]
+import { basics, upcomingPosts } from '../data'
 
 export default function Blog() {
   return (
     <div>
       <Navbar />
-      <Section id="blog" title="Blog" subtitle="Notes, write-ups, and wins">
+      <Section id="blog" title="Engineering Insights" subtitle="Research notes, technical perspectives and explorations across Artificial Intelligence, Robotics and intelligent systems.">
         <div className="grid gap-4">
-          {posts.map(p => (
-            <Link key={p.slug} to={`/blog/${p.slug}`} className="card hover:scale-[1.01] transition">
-              <div className="text-xl font-semibold">{p.title}</div>
-              <div className="text-text-muted text-sm mt-1">{p.date}</div>
-            </Link>
+          {upcomingPosts.map(title => (
+            <div key={title} className="card flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div className="text-xl font-semibold">{title}</div>
+              <span className="badge w-fit text-text-muted">Coming soon</span>
+            </div>
           ))}
         </div>
       </Section>

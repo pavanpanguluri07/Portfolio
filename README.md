@@ -1,4 +1,4 @@
-# Portfolio — Venkata Pavan Panguluri (Fancy Edition)
+# Portfolio — Venkata Pavan Panguluri · AI Engineer
 
 **Run locally**
 ```bash

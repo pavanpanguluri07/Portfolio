@@ -21,6 +21,7 @@ export default function ProjectCard({ p }) {
         <div className="pointer-events-none absolute inset-0 rounded-2xl"
              style={{ background: "radial-gradient(600px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.08), transparent 40%)" }} />
         <h3 className="text-xl font-semibold relative">{p.name}</h3>
+        {p.tag && <div className="text-sm text-brand relative">{p.tag}</div>}
         <p className="text-text/90 relative">{p.desc}</p>
         <div className="flex flex-wrap gap-2 mt-2 relative">
           {p.stack.map(t => <span key={t} className="badge">{t}</span>)}

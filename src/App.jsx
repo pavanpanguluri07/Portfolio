@@ -12,13 +12,10 @@ import ContactForm from './components/ContactForm'
 // NEW motion background
 import BackgroundMotion from './components/BackgroundMotion'
 
-// Optional extras (keep if you’re already using them)
 import Magnetic from './components/Magnetic'
-import CountUp from './components/CountUp'
 import Marquee from './components/Marquee'
-import Testimonials from './components/Testimonials'
 
-import { basics, skills, experience, projects, achievements, education } from './data'
+import { basics, focusAreas, about, skillGroups, experience, projects, achievements, education, certifications, researchInterests } from './data'
 
 const fade = { hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }
 
@@ -43,21 +40,24 @@ export default function App() {
             <motion.p variants={fade} className="mt-3 text-xl md:text-2xl text-text/90">
               {basics.role}
             </motion.p>
+            <motion.p variants={fade} className="mt-2 text-brand font-medium">
+              {basics.headline}
+            </motion.p>
             <motion.p variants={fade} className="mt-4 text-text-muted max-w-3xl mx-auto">
               {basics.summary}
             </motion.p>
+            <motion.p variants={fade} className="mt-3 text-sm text-text-muted">{basics.location}</motion.p>
             <motion.div variants={fade} className="mt-8 flex justify-center gap-3 flex-wrap">
               <Magnetic><a className="badge" href={basics.links.linkedin} target="_blank" rel="noreferrer">Connect on LinkedIn</a></Magnetic>
+              <Magnetic><a className="badge" href="#projects">View Projects</a></Magnetic>
               <Magnetic><a className="badge" href={basics.links.github} target="_blank" rel="noreferrer">GitHub</a></Magnetic>
-              <Magnetic><a className="badge" href={basics.links.resume} target="_blank" rel="noreferrer">Download Résumé</a></Magnetic>
-              <Magnetic><a className="badge" href={`tel:${basics.phone}`}>{basics.phone}</a></Magnetic>
             </motion.div>
           </motion.div>
 
           <div className="grid grid-cols-3 gap-3 mt-12">
-            <StatCard stat={<CountUp to={25} suffix="%↓" />} label="Latency across services" />
-            <StatCard stat={<CountUp to={18} suffix="%↑" />} label="User satisfaction" />
-            <StatCard stat={<CountUp to={40} suffix="%↓" />} label="Release cycle time" />
+            {focusAreas.map((f) => (
+              <StatCard key={f.title} stat={f.title} label={f.desc} />
+            ))}
           </div>
         </div>
       </Section>
@@ -66,14 +66,15 @@ export default function App() {
       <Marquee />
 
       {/* About */}
-      <Section id="about" title="About" subtitle="How I build and what I value">
+      <Section id="about" title="About" subtitle="Bridging digital intelligence and physical systems">
         <div className="grid md:grid-cols-3 gap-6">
           <div className="md:col-span-2 card card-gradient">
-            <p>I craft backend-heavy, reliable platforms with clean APIs and strong testing culture. I enjoy simplifying complex flows and keeping performance high.</p>
-            <p className="mt-3 text-text-muted">Comfortable across Java/Spring Boot, React, SQL/MongoDB, AWS. Fan of pragmatic patterns, automation, and shipping.</p>
+            {about.map((para, i) => (
+              <p key={i} className={i === 0 ? '' : 'mt-3 text-text-muted'}>{para}</p>
+            ))}
           </div>
           <div className="card">
-            <h4 className="font-semibold mb-3">Highlights</h4>
+            <h4 className="font-semibold mb-3">Professional highlights</h4>
             <ul className="space-y-2 text-text/90 list-disc pl-4">
               {achievements.map((a, i) => <li key={i}>{a}</li>)}
             </ul>
@@ -82,29 +83,43 @@ export default function App() {
       </Section>
 
       {/* Skills */}
-      <Section id="skills" title="Skills" subtitle="Daily drivers & favorite tools">
-        <div className="flex flex-wrap gap-2">
-          {skills.map((s) => <SkillBadge key={s} label={s} />)}
+      <Section id="skills" title="Technical Skills" subtitle="From robotics and simulation to enterprise AI and data platforms">
+        <div className="grid md:grid-cols-2 gap-6">
+          {skillGroups.map((g) => (
+            <div key={g.name} className="card">
+              <h4 className="font-semibold mb-3">{g.name}</h4>
+              <div className="flex flex-wrap gap-2">
+                {g.items.map((s) => <SkillBadge key={s} label={s} />)}
+              </div>
+            </div>
+          ))}
         </div>
       </Section>
 
       {/* Experience */}
-      <Section id="experience" title="Experience" subtitle="Roles & impact">
+      <Section id="experience" title="Experience" subtitle="Roles & contributions">
         <div className="space-y-6">
           {experience.map((t, i) => <TimelineItem key={i} item={t} />)}
         </div>
       </Section>
 
       {/* Projects */}
-      <Section id="projects" title="Projects" subtitle="Selected work">
+      <Section id="projects" title="Projects" subtitle="Personal R&D, professional case studies and selected work">
         <div className="grid md:grid-cols-2 gap-6">
           {projects.map((p) => <ProjectCard key={p.name} p={p} />)}
         </div>
       </Section>
 
-      {/* Testimonials */}
-      <Section id="social-proof" title="What people say">
-        <Testimonials />
+      {/* Research interests */}
+      <Section id="research" title="Research Interests" subtitle="Where I am focusing my exploration">
+        <div className="grid md:grid-cols-3 gap-6">
+          {researchInterests.map((r) => (
+            <div key={r.title} className="card card-gradient">
+              <h3 className="text-lg font-semibold">{r.title}</h3>
+              <p className="mt-2 text-text-muted">{r.desc}</p>
+            </div>
+          ))}
+        </div>
       </Section>
 
       {/* Education */}
@@ -119,10 +134,24 @@ export default function App() {
         </div>
       </Section>
 
+      {/* Certifications */}
+      <Section id="certifications" title="Certifications" subtitle="Cloud, data and AI credentials">
+        <div className="grid md:grid-cols-2 gap-6">
+          {certifications.map((c) => (
+            <div key={c} className="card text-lg font-semibold">{c}</div>
+          ))}
+        </div>
+      </Section>
+
       {/* Contact */}
-      <Section id="contact" title="Contact" subtitle="Let’s build something great">
+      <Section id="contact" title="Let’s Connect" subtitle="Collaboration, research and technical conversations">
         <div className="card card-gradient">
-          <p className="text-text/90">Best way to reach me is email or LinkedIn. I’m open to backend-heavy full-stack roles and platform work.</p>
+          <p className="text-text/90">Interested in professional collaboration, technical discussions, research initiatives and innovations across Physical AI, Robotics, Generative AI and intelligent engineering systems.</p>
+          <ul className="mt-4 space-y-1 text-text-muted">
+            <li><span className="text-text">Location:</span> {basics.location}</li>
+            <li><span className="text-text">LinkedIn:</span> <a className="link" href={basics.links.linkedin} target="_blank" rel="noreferrer">{basics.name}</a></li>
+            <li><span className="text-text">GitHub:</span> <a className="link" href={basics.links.github} target="_blank" rel="noreferrer">pavanpanguluri07</a></li>
+          </ul>
           <div className="mt-6"><ContactForm /></div>
         </div>
       </Section>
