@@ -1,4 +1,5 @@
 // src/App.jsx
+import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Section from './components/Section'
@@ -20,6 +21,11 @@ import { basics, focusAreas, about, skillGroups, experience, projects, achieveme
 const fade = { hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }
 
 export default function App() {
+  // Arriving from another page with /#section: scroll to it once the page has rendered.
+  useEffect(() => {
+    if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView()
+  }, [])
+
   return (
     <div>
       {/* Animated background */}

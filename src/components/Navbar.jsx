@@ -15,12 +15,12 @@ export default function Navbar() {
       <nav className="container-base flex h-14 items-center justify-between">
         <Link to="/" className="font-semibold">{basics.name}</Link>
         <div className="hidden md:flex items-center gap-5 text-sm">
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#experience">Experience</a>
+          <a href="/#about">About</a>
+          <a href="/#skills">Skills</a>
+          <a href="/#experience">Experience</a>
           <Link to="/projects">Projects</Link>
           <Link to="/blog">Blog</Link>
-          <a href="#contact">Contact</a>
+          <a href="/#contact">Contact</a>
         </div>
         <div className="flex items-center gap-2">
           <Item href={basics.links.github}><Github size={18} /></Item>
