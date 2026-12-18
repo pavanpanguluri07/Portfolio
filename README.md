@@ -10,7 +10,7 @@ npm run dev
 
 **Personalize quickly**
 - Edit `src/data.js` for your info/links/projects.
-- The contact form sends through FormSubmit to the email in `src/data.js` (`basics.email`).
+- The contact form sends through Web3Forms; its access key is in `src/components/ContactForm.jsx`.
 - Add more blog posts in `/posts/*.mdx` and wire them in `pages/Blog.jsx` + `pages/Post.jsx`.
 
 **Deploy**

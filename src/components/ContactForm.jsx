@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { basics } from '../data'
 
-// FormSubmit delivers each message to this address. The first message sent
-// triggers a one-time activation email to the owner; click "Activate Form" in it.
-const ENDPOINT = `https://formsubmit.co/ajax/${basics.email}`
+// Web3Forms delivers each message to the email registered with this access key.
+// The key is meant to be public; it only allows sending to that one inbox.
+const ENDPOINT = 'https://api.web3forms.com/submit'
+const ACCESS_KEY = '03ab68df-4980-4524-b0ef-1461ccb928bb'
 
 export default function ContactForm() {
   const [status, setStatus] = useState('idle')
@@ -15,16 +16,16 @@ export default function ContactForm() {
       const res = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ ...data, _subject: `Portfolio message from ${data.name}`, _template: 'table', _captcha: 'false' })
+        body: JSON.stringify({ ...data, access_key: ACCESS_KEY, subject: `Portfolio message from ${data.name}`, from_name: 'Portfolio contact form' })
       })
       const json = await res.json().catch(() => ({}))
-      if (res.ok && String(json.success) === 'true') { setStatus('success'); form.reset() }
+      if (res.ok && json.success === true) { setStatus('success'); form.reset() }
       else setStatus('error')
     } catch { setStatus('error') }
   }
   return (
     <form onSubmit={onSubmit} className="grid gap-3">
-      <input type="text" name="_honey" className="hidden" tabIndex="-1" autoComplete="off" />
+      <input type="checkbox" name="botcheck" className="hidden" tabIndex="-1" autoComplete="off" />
       <input className="card bg-transparent" type="text" name="name" placeholder="Your name" required />
       <input className="card bg-transparent" type="email" name="email" placeholder="Your email" required />
       <textarea className="card bg-transparent" name="message" placeholder="Your message" rows="5" required />
